@@ -1,4 +1,4 @@
-package com.pa.cosmeesilva.siresoex.repository;
+package com.pa.cosmeesilva.siresoex.infrastructure.persistence.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import com.pa.cosmeesilva.siresoex.model.Usuario;

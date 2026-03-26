@@ -1,10 +1,13 @@
 package com.pa.cosmeesilva.siresoex.service;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import com.pa.cosmeesilva.siresoex.repository.UsuarioRepository;
+
 import com.pa.cosmeesilva.siresoex.model.Usuario;
 import com.pa.cosmeesilva.siresoex.dto.UsuarioRequestDTO;
 import com.pa.cosmeesilva.siresoex.dto.UsuarioResponseDTO;
+import com.pa.cosmeesilva.siresoex.infrastructure.persistence.repository.UsuarioRepository;
+
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -12,10 +15,16 @@ import lombok.RequiredArgsConstructor;
 public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
 
+    private final PasswordEncoder passwordEncoder;
+
     public UsuarioResponseDTO cadastrar(UsuarioRequestDTO dto) {
         Usuario usuario = new Usuario();
         usuario.setLogin(dto.login());
-        usuario.setSenha(dto.senha()); // Futuramente aplicaremos BCrypt aqui
+        
+        // Criptografando a senha real (texto puro) em um Hash seguro
+        String senhaCriptografada = passwordEncoder.encode(dto.senha());
+        usuario.setSenha(senhaCriptografada);
+
         usuario.setNome(dto.nome());
         usuario.setPerfil(dto.perfil());
         usuario.setUnidade(dto.unidade());
