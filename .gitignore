@@ -1,0 +1,31 @@
+# === JAVA / SPRING BOOT (back-end-api) ===
+**/target/
+**/.mvn/
+**/mvnw
+**/mvnw.cmd
+**/*.class
+**/*.jar
+**/*.war
+
+# === FLUTTER / DART (app) ===
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+
+# === AMBIENTE E DOCKER ===
+**/.env
+**/pgdata/
+
+# === IDEs / SISTEMA OPERACIONAL ===
+**/.idea/
+**/.vscode/
+**/.settings/
+**/.project
+**/.classpath
+**/*.iml
+**/*.log
+.DS_Store
+Thumbs.db
