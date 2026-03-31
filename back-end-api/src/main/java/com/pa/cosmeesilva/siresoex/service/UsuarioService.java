@@ -18,6 +18,11 @@ public class UsuarioService {
     private final PasswordEncoder passwordEncoder;
 
     public UsuarioResponseDTO cadastrar(UsuarioRequestDTO dto) {
+
+        if(usuarioRepository.existsByLogin(dto.login())){
+            throw new RuntimeException("O login '" + dto.login() + "' já está cadastrado no sistema.");
+        }
+
         Usuario usuario = new Usuario();
         usuario.setLogin(dto.login());
         
